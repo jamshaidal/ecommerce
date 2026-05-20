@@ -5,30 +5,23 @@ import { ProductRecord } from "@/types";
 import { ProductCard } from "@/components/products/product-card";
 
 export function ProductGrid({ products }: { products: ProductRecord[] }) {
+  if (!products.length) {
+    return (
+      <div className="glass-strong rounded-[2rem] px-6 py-12 text-center">
+        <h3 className="text-2xl font-semibold">No products found</h3>
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted">
+          Try changing the category, brand, or price filters to bring more items back into view.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: 0.08,
-          },
-        },
-      }}
       className="grid gap-6 md:grid-cols-2 xl:grid-cols-3"
     >
       {products.map((product) => (
-        <motion.div
-          key={product._id}
-          variants={{
-            hidden: { opacity: 0, y: 24 },
-            visible: { opacity: 1, y: 0 },
-          }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-        >
+        <motion.div key={product._id}>
           <ProductCard product={product} />
         </motion.div>
       ))}
