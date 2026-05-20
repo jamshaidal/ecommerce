@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Studio Commerce
 
-## Getting Started
+Full-stack modern eCommerce web application built with Next.js App Router, Tailwind CSS, MongoDB, Mongoose, Stripe test checkout, JWT admin auth, Framer Motion, and Three.js.
 
-First, run the development server:
+## Features
+
+- Landing page with hero, categories, featured products, and motion-rich UI
+- Product catalog with category, brand, and price filters
+- Product detail page with image gallery, 3D preview, rating, and add-to-cart
+- Persistent cart with checkout form and Stripe Checkout test flow
+- Floating WhatsApp contact button
+- JWT-protected admin panel for product CRUD and order management
+- Product image upload support through admin forms
+- MongoDB seed script that creates 360 catalog products
+- Ready for Vercel deployment after environment setup
+
+## Folder Structure
+
+```text
+src/
+  app/                 App Router pages and route handlers
+  components/          UI, storefront, cart, checkout, admin components
+  lib/                 Database, auth, Stripe, queries, utilities
+  models/              Mongoose models
+  scripts/             Seed script
+  store/               Zustand cart store
+  types/               Shared TypeScript types
+```
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy the environment template and update values:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Required variables:
+
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `ADMIN_EMAIL`
+- `ADMIN_PASSWORD`
+- `NEXT_PUBLIC_APP_URL`
+- `NEXT_PUBLIC_WHATSAPP_NUMBER`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+- `STRIPE_SECRET_KEY`
+
+4. Seed the database:
+
+```bash
+npm run seed
+```
+
+5. Start development:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+6. Open the app:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Storefront: `http://localhost:3000`
+- Admin login: `http://localhost:3000/admin/login`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stripe Test Checkout
 
-## Learn More
+- Card number: `4242 4242 4242 4242`
+- Expiry: any future date
+- CVC: any 3 digits
+- ZIP: any valid value
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the repository to GitHub.
+2. Import it into Vercel.
+3. Add all environment variables from `.env.example`.
+4. Set `NEXT_PUBLIC_APP_URL` to your production URL.
+5. Deploy.
